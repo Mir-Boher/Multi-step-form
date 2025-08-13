@@ -1,0 +1,385 @@
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu&display=swap");
+:root {
+  --Marine-blue: hsl(213, 96%, 18%);
+  --Purplish-blue: hsl(243, 100%, 62%);
+  --Pastel-blue: hsl(228, 100%, 84%);
+  --Light-blue: hsl(206, 94%, 87%);
+  --Strawberry-red: hsl(354, 84%, 57%);
+  --Cool-gray: hsl(231, 11%, 63%);
+  --Light-gray: hsl(229, 24%, 87%);
+  --Magnolia: hsl(217, 100%, 97%);
+  --Alabaster: hsl(231, 100%, 99%);
+  --White: hsl(0, 0%, 100%);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Ubuntu", sans-serif;
+}
+::placeholder {
+  font-weight: bold;
+  color: var(--Cool-gray);
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--Light-blue);
+}
+.container {
+  background-color: var(--White);
+  display: flex;
+  padding: 1rem;
+  border-radius: 0.625rem;
+}
+
+/***************** SIDE BAR **************/
+.sidebar {
+  position: relative;
+}
+.sidebar-content {
+  position: absolute;
+  padding: 1.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.875rem;
+  width: 260px;
+  top: 0;
+}
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.step-num {
+  border: 1px solid var(--Light-gray);
+  height: 33px;
+  width: 33px;
+  text-align: center;
+  line-height: 1.938rem;
+  border-radius: 50%;
+  font-weight: 700;
+  color: var(--White);
+  font-size: 0.813rem;
+}
+.active-num {
+  background-color: var(--Light-blue);
+  color: var(--Marine-blue);
+  border-color: transparent;
+}
+.step-info {
+  color: var(--Light-gray);
+  font-size: 0.75rem;
+}
+.step-info p {
+  margin-bottom: 0.313rem;
+}
+.step-info h4 {
+  color: var(--White);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.125rem;
+}
+
+/****************** Form *********************/
+.form {
+  width: 600px;
+  display: flex;
+  justify-content: center;
+  padding-top: 1.875rem;
+  padding-bottom: 1.25rem;
+}
+.form-step {
+  display: flex;
+  flex-direction: column;
+  width: 450px;
+}
+.headings {
+  margin-bottom: 2.5rem;
+}
+.headings h1 {
+  color: var(--Marine-blue);
+  font-weight: 900;
+  margin-bottom: 0.625rem;
+}
+.headings p {
+  color: var(--Cool-gray);
+}
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  flex: 1;
+}
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.438rem;
+}
+.input-group label {
+  color: var(--Marine-blue);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.input-group input {
+  padding: 0.813rem;
+  border: 1px solid var(--Light-gray);
+  border-radius: 0.313rem;
+  outline: none;
+  color: var(--Cool-gray);
+}
+.btn-container {
+  display: flex;
+  justify-content: space-between;
+}
+.btn-container-first {
+  display: flex;
+  justify-content: flex-end;
+}
+.next-btn {
+  background-color: var(--Marine-blue);
+  border: none;
+  color: var(--Light-gray);
+  padding: 0.938rem 1.25rem;
+  border-radius: 0.438rem;
+  font-weight: 400;
+  font-family: "Ubuntu", sans-serif;
+  cursor: pointer;
+}
+.page {
+  display: none;
+}
+
+/*************** page 2 ******************/
+.middle-section {
+  flex-grow: 1;
+}
+.option-container {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.875rem;
+}
+.option-box {
+  border: 1px solid var(--Light-gray);
+  width: 140px;
+  padding: 1.25rem 0.938rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  border-radius: 0.438rem;
+  cursor: pointer;
+}
+.option-box-active {
+  border-color: var(--Purplish-blue);
+  background-color: var(--Magnolia);
+}
+.option-details .type {
+  color: var(--Marine-blue);
+  font-weight: 600;
+  margin-bottom: 0.313rem;
+}
+.option-details .bill {
+  color: var(--Cool-gray);
+  font-size: 0.875rem;
+  margin-bottom: 0.313rem;
+}
+.option-details .two-months {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--Marine-blue);
+  display: none;
+}
+
+.monthly-yearly {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.875rem;
+  background-color: var(--Magnolia);
+  padding: 0.938rem;
+  border-radius: 0.313rem;
+  font-weight: 600;
+}
+
+.switch {
+  width: 46px;
+  height: 25px;
+  display: inline-block;
+  position: relative;
+}
+.switch input {
+  display: none;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--Marine-blue);
+  transition: 0.4s;
+  border-radius: 3.75rem;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 17px;
+  width: 17px;
+  border-radius: 50%;
+  background-color: var(--White);
+  left: 4px;
+  bottom: 4px;
+  transition: 0.4s;
+}
+input:checked + .slider:before {
+  transform: translateX(21px);
+}
+.active-color {
+  color: var(--Marine-blue) !important;
+}
+.monthly {
+  color: var(--Cool-gray);
+}
+
+.monthly-yearly .yearly {
+  color: var(--Cool-gray);
+}
+.prev-btn {
+  background-color: transparent;
+  border: none;
+  color: var(--Cool-gray);
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.313rem;
+  font-weight: 600;
+  font-family: "Ubuntu", sans-serif;
+  cursor: pointer;
+}
+
+/****************** PAGE 3 *********************/
+.checkbox-container-wrapper {
+  flex: 1;
+}
+.checkbox-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.checkboxes {
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid var(--Light-gray);
+  border-radius: 0.625rem;
+  align-items: center;
+  padding: 0.938rem 1.25rem;
+}
+.checkboxes-active {
+  border-color: var(--Purplish-blue);
+  background-color: var(--Magnolia);
+}
+.checkboxes .page3-checkbox {
+  height: 17px;
+  width: 17px;
+  margin: auto;
+}
+
+.left-side {
+  display: flex;
+  gap: 1.25rem;
+}
+.type-info h4 {
+  color: var(--Marine-blue);
+  margin-bottom: 0.313rem;
+}
+.type-info p {
+  color: var(--Cool-gray);
+  font-size: 0.813rem;
+}
+.checkbox-price {
+  color: var(--Purplish-blue);
+  font-size: 0.813rem;
+}
+.checkout-list-container {
+  background-color: var(--Magnolia);
+  padding: 1.25rem;
+  border-radius: 0.625rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.checkout-list-border {
+  border-bottom: 1px solid var(--Cool-gray);
+  padding-bottom: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.checkout-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.checkout-items p {
+  color: var(--Marine-blue);
+  font-weight: 600;
+}
+.checkout-items a {
+  color: var(--Cool-gray);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+#subscription-price {
+  color: var(--Marine-blue);
+  font-weight: 600;
+}
+.checkout-list .heading {
+  color: var(--Cool-gray);
+  font-size: 0.875rem;
+}
+.checkout-list .price {
+  color: var(--Marine-blue);
+  font-size: 0.875rem;
+}
+.checkout-price {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.25rem 1.875rem;
+}
+.checkout-price p {
+  color: var(--Cool-gray);
+  font-size: 0.875rem;
+}
+.checkout-price .final-bill {
+  color: var(--Purplish-blue);
+  font-weight: 600;
+  font-size: 1.063rem;
+}
+.confirm-btn {
+  background-color: var(--Purplish-blue);
+  border: none;
+  color: var(--White);
+  padding: 0.938rem 1.875rem;
+  border-radius: 0.438rem;
+  font-weight: 400;
+  font-family: "Ubuntu", sans-serif;
+  cursor: pointer;
+}
+
+/*************** page 5 *****************/
+.form-msg {
+  margin: auto;
+  text-align: center;
+  padding: 0 5rem;
+  display: block;
+}
+.form-msg .headings {
+  margin-top: 1.25rem;
+}
+.headings p {
+  line-height: 1.563rem;
+}
